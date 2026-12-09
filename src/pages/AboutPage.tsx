@@ -105,6 +105,8 @@ export function AboutPage() {
           <img
             src={REAL_EQUIPMENT_PHOTOS.showroomBakeryDisplay}
             alt="Power Kitchen Equipments showroom with 3-tier stainless steel and glass display counter in Pasumalai, Madurai"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-scrim/80 to-transparent pointer-events-none" />

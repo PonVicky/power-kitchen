@@ -45,10 +45,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS 304 · Glass',
     description:
       'Commercial hot display counter built with Stainless Steel 304 and toughened glass featuring 3 adjustable glass shelves.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-and-glass-hot-display-counter-8b492t6g.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-and-glass-hot-display-counter-8b492t6g.jpg',
-    ],
+    image: '/images/products/stainless-steel-and-glass-hot-display-counter.jpg',
+    images: ['/images/products/stainless-steel-and-glass-hot-display-counter.jpg'],
     specPrimary: { label: 'Material', value: 'SS 304 & Toughened Glass' },
     specSecondary: { label: 'Shelves', value: '3 Adjustable Glass' },
     highlights: [
@@ -89,10 +87,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '115 V · Glass',
     description:
       'Rectangular commercial display counter with Stainless Steel and toughened glass body and 3 adjustable glass shelves.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangular-stainless-steel-display-counter-115-v-1fwrjtvb.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangular-stainless-steel-display-counter-115-v-1fwrjtvb.jpg',
-    ],
+    image: '/images/products/rectangular-stainless-steel-display-counter-115-v.jpg',
+    images: ['/images/products/rectangular-stainless-steel-display-counter-115-v.jpg'],
     specPrimary: { label: 'Material', value: 'SS & Toughened Glass' },
     specSecondary: { label: 'Shelves', value: '3 Adjustable Glass' },
     highlights: [
@@ -133,10 +129,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Food Grade SS',
     description:
       'Polished food-grade stainless steel chaat and fast food display counter built for live street-food and canteen service.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/polished-stainless-steel-chaat-display-counter-silver-bdupbkq3.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/polished-stainless-steel-chaat-display-counter-silver-bdupbkq3.jpg',
-    ],
+    image: '/images/products/polished-stainless-steel-chaat-display-counter-silver.jpg',
+    images: ['/images/products/polished-stainless-steel-chaat-display-counter-silver.jpg'],
     specPrimary: { label: 'Material', value: 'Food Grade Stainless Steel' },
     specSecondary: { label: 'Model', value: 'Chaat / Fast Food Counter' },
     highlights: [
@@ -177,10 +171,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Sweet Showcase',
     description:
       'Plain-pattern stainless steel sweet display counter designed for mithai shops, bakeries, and food stalls.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-sweet-display-counter-t87uftud.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-sweet-display-counter-t87uftud.jpg',
-    ],
+    image: '/images/products/stainless-steel-sweet-display-counter.jpg',
+    images: ['/images/products/stainless-steel-sweet-display-counter.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Pattern', value: 'Plain' },
     highlights: [
@@ -220,10 +212,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Gas Powered',
     description:
       'Heavy-duty commercial square gas tandoor fabricated in stainless steel for restaurants, dhabas, and catering kitchens.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-square-gas-tandoor-for-commercial-b6r2b9t2.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-square-gas-tandoor-for-commercial-b6r2b9t2.jpg',
-    ],
+    image: '/images/products/stainless-steel-square-gas-tandoor-for-commercial.jpg',
+    images: ['/images/products/stainless-steel-square-gas-tandoor-for-commercial.jpg'],
     specPrimary: { label: 'Power Source', value: 'Gas' },
     specSecondary: { label: 'Material', value: 'Stainless Steel' },
     highlights: [
@@ -263,10 +253,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Gas Powered',
     description:
       'Round commercial gas tandoor with silver stainless steel exterior for high-volume tandoori and flatbread cooking.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/round-stainless-steel-gas-tandoor-for-commercial-silver-3no6xqvt.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/round-stainless-steel-gas-tandoor-for-commercial-silver-3no6xqvt.jpg',
-    ],
+    image: '/images/products/round-stainless-steel-gas-tandoor-for-commercial-silver.jpg',
+    images: ['/images/products/round-stainless-steel-gas-tandoor-for-commercial-silver.jpg'],
     specPrimary: { label: 'Power Source', value: 'Gas' },
     specSecondary: { label: 'Material', value: 'Stainless Steel' },
     highlights: [
@@ -306,10 +294,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Single Burner',
     description:
       'Compact stainless steel single-burner gas stove with manual ignition in silver finish for stalls and auxiliary prep.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/manual-ignition-single-burner-gas-stove-silver-6tibo7fa.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/manual-ignition-single-burner-gas-stove-silver-6tibo7fa.jpg',
-    ],
+    image: '/images/products/manual-ignition-single-burner-gas-stove-silver.jpg',
+    images: ['/images/products/manual-ignition-single-burner-gas-stove-silver.jpg'],
     specPrimary: { label: 'Body Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Color', value: 'Silver' },
     highlights: [
@@ -349,10 +335,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Two Burner',
     description:
       'Polished stainless steel two-burner gas stove in silver and black finish for versatile dual-pot cooking.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/polished-two-burner-gas-stove-silver-and-black-v4g42pg1.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/polished-two-burner-gas-stove-silver-and-black-v4g42pg1.jpg',
-    ],
+    image: '/images/products/polished-two-burner-gas-stove-silver-and-black.jpg',
+    images: ['/images/products/polished-two-burner-gas-stove-silver-and-black.jpg'],
     specPrimary: { label: 'Body Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Color', value: 'Silver And Black' },
     highlights: [
@@ -392,10 +376,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Jindal SS (JSL)',
     description:
       'Custom-fabricated Jindal Stainless Steel (JSL) fast food stall with two upper display shelves, flat worktop, dual utility bowls, and enclosed base cabinets.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjg4mq-1758316881-zi2vzyrc.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjg4mq-1758316881-zi2vzyrc.jpg',
-    ],
+    image: '/images/products/food-stalls.jpg',
+    images: ['/images/products/food-stalls.jpg'],
     specPrimary: { label: 'Material', value: 'Jindal Stainless Steel (JSL)' },
     specSecondary: { label: 'Power', value: 'Does Not Apply' },
     highlights: [
@@ -436,10 +418,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Automatic · 5 HP',
     description:
       'Automatic 5 HP stainless steel chapati making machine engineered for high-volume canteens, hostels, and industrial kitchens.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/5-hp-stainless-steel-chapati-making-machine-n5ahl1fs.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/5-hp-stainless-steel-chapati-making-machine-n5ahl1fs.jpg',
-    ],
+    image: '/images/products/5-hp-stainless-steel-chapati-making-machine.jpg',
+    images: ['/images/products/5-hp-stainless-steel-chapati-making-machine.jpg'],
     specPrimary: { label: 'Automation Grade', value: 'Automatic' },
     specSecondary: { label: 'LPG Usage', value: '0.5 Kg/hr' },
     highlights: [
@@ -479,10 +459,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Model FD-5000',
     description:
       'Stainless steel fast-food service & display counter (Model FD-5000) featuring 5 top pan slots, 5 round serving wells, and a gas-controlled fryer/tawa bay.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnju2mg-1758316562-6o4kv35p.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnju2mg-1758316562-6o4kv35p.jpg',
-    ],
+    image: '/images/products/food-display.jpg',
+    images: ['/images/products/food-display.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Model', value: 'FD-5000' },
     highlights: [
@@ -522,10 +500,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'White Acrylic',
     description:
       'Clean white acrylic catering display counter engineered for banquets, wedding buffets, and outdoor catering events.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/acrylic-catering-display-counter-white-mbm0cshi.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/acrylic-catering-display-counter-white-mbm0cshi.jpg',
-    ],
+    image: '/images/products/acrylic-catering-display-counter-white.jpg',
+    images: ['/images/products/acrylic-catering-display-counter-white.jpg'],
     specPrimary: { label: 'Color', value: 'White' },
     specSecondary: { label: 'Material', value: 'Acrylic' },
     highlights: [
@@ -565,10 +541,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS 202 / 304',
     description:
       'Rectangular 4-tier commercial kitchen storage rack built from heavy-duty Stainless Steel 202/304.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-four-shelves-storage-rack-for-kitchen-h0r63fkm.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-four-shelves-storage-rack-for-kitchen-h0r63fkm.jpg',
-    ],
+    image: '/images/products/stainless-steel-four-shelves-storage-rack-for-kitchen.jpg',
+    images: ['/images/products/stainless-steel-four-shelves-storage-rack-for-kitchen.jpg'],
     specPrimary: { label: 'Shape', value: 'Rectangular' },
     specSecondary: { label: 'Material', value: 'Heavy Duty SS 202/304' },
     highlights: [
@@ -608,10 +582,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '300 Kg Load',
     description:
       'Silver rectangular stainless steel commercial platform trolley rated for 300 Kg heavy material transport.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-platform-trolley-for-commercial-silver-e7w7jz8j.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-platform-trolley-for-commercial-silver-e7w7jz8j.jpg',
-    ],
+    image: '/images/products/rectangle-stainless-steel-platform-trolley-for-commercial-silver.jpg',
+    images: ['/images/products/rectangle-stainless-steel-platform-trolley-for-commercial-silver.jpg'],
     specPrimary: { label: 'Color', value: 'Silver' },
     specSecondary: { label: 'Load Capacity', value: '300 Kg' },
     highlights: [
@@ -651,10 +623,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS 304 · 3-Tier Glass',
     description:
       '3-tier glass and Stainless Steel 304 bakery display counter with curved upper glass and louvered stainless base, shown in our showroom.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/mtc1ntyxnjmynq-1755616325-norn05t6.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/mtc1ntyxnjmynq-1755616325-norn05t6.jpg',
-    ],
+    image: '/images/products/bakery-display.jpg',
+    images: ['/images/products/bakery-display.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel 304' },
     specSecondary: { label: 'Color', value: 'Silver, White, Dark Grey' },
     highlights: [
@@ -694,10 +664,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Transparent Glass',
     description:
       'Transparent and white glass display counter offering unobstructed visibility for bakeries, snack bars, and shops.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/plain-transparent-glass-display-counter-e4jmit7k.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/plain-transparent-glass-display-counter-e4jmit7k.jpg',
-    ],
+    image: '/images/products/plain-transparent-glass-display-counter.jpg',
+    images: ['/images/products/plain-transparent-glass-display-counter.jpg'],
     specPrimary: { label: 'Material', value: 'Glass' },
     specSecondary: { label: 'Color', value: 'Transparent And White' },
     highlights: [
@@ -737,10 +705,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '4-Burner Gas',
     description:
       'Heavy-duty 4-burner stainless steel commercial gas range with cast-iron pan grates and individual front burner controls for canteens and messes.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjc4nq-1758316785-tpuzqm9r.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjc4nq-1758316785-tpuzqm9r.jpg',
-    ],
+    image: '/images/products/canteen-kitchen-equipments.jpg',
+    images: ['/images/products/canteen-kitchen-equipments.jpg'],
     specPrimary: { label: 'Net Weight', value: '18 Kg (approx)' },
     specSecondary: { label: 'Burners', value: '4 Open Cast Grates' },
     highlights: [
@@ -780,10 +746,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'High Prep Speed',
     description:
       'Commercial stainless steel vegetable cutting machine for rapid slicing, dicing, and prep in hotels and catering kitchens.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-vegetable-cutting-machine-for-commercial-i6nub3m8.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-vegetable-cutting-machine-for-commercial-i6nub3m8.jpg',
-    ],
+    image: '/images/products/stainless-steel-vegetable-cutting-machine-for-commercial.jpg',
+    images: ['/images/products/stainless-steel-vegetable-cutting-machine-for-commercial.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Type', value: 'Vegetable Cutting Machine' },
     highlights: [
@@ -823,10 +787,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS Blade',
     description:
       'Silver stainless steel kitchen hand mixer with durable stainless steel blades for whipping and blending.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-hand-mixer-for-kitchen-4jm03o26.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-hand-mixer-for-kitchen-4jm03o26.jpg',
-    ],
+    image: '/images/products/stainless-steel-hand-mixer-for-kitchen.jpg',
+    images: ['/images/products/stainless-steel-hand-mixer-for-kitchen.jpg'],
     specPrimary: { label: 'Color', value: 'Silver' },
     specSecondary: { label: 'Blade Material', value: 'Stainless Steel' },
     highlights: [
@@ -866,10 +828,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '3-Deck · Electric',
     description:
       '3-deck rectangular stainless steel electric commercial bakery oven for high-output bread, bun, and pastry baking.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-commercial-bakery-oven-3-deck-ppo4us9v.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-commercial-bakery-oven-3-deck-ppo4us9v.jpg',
-    ],
+    image: '/images/products/rectangle-stainless-steel-commercial-bakery-oven-3-deck.jpg',
+    images: ['/images/products/rectangle-stainless-steel-commercial-bakery-oven-3-deck.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Power Source', value: 'Electric' },
     highlights: [
@@ -909,10 +869,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Jindal SS (JSL)',
     description:
       '2-burner Jindal Stainless Steel (JSL) commercial cooking range featuring a double-tier overhead pot/plate rack and adjustable bullet feet.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjy4mq-1758316681-94n6l31d.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/mtc1odmxnjy4mq-1758316681-94n6l31d.jpg',
-    ],
+    image: '/images/products/hotel-kitchen-equipments.jpg',
+    images: ['/images/products/hotel-kitchen-equipments.jpg'],
     specPrimary: { label: 'Color', value: 'Silver' },
     specSecondary: { label: 'Material', value: 'Jindal Stainless Steel (JSL)' },
     highlights: [
@@ -952,10 +910,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Satin / Mirror Finish',
     description:
       'Silver commercial stainless steel dining table with satin/mirror finish for canteens, hostels, and quick-service dining.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-dining-table-silver-ejxfe0a6.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-dining-table-silver-ejxfe0a6.jpg',
-    ],
+    image: '/images/products/stainless-steel-dining-table-silver.jpg',
+    images: ['/images/products/stainless-steel-dining-table-silver.jpg'],
     specPrimary: { label: 'Type', value: 'Dining Table' },
     specSecondary: { label: 'Finish', value: 'Satin / Mirror Finish' },
     highlights: [
@@ -995,10 +951,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '2-Burner Range',
     description:
       'Commercial stainless steel 2-burner cooking range with full stainless finish and heavy-duty pan supports.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-2-burner-cooking-range-tw8qyzjl.png',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/stainless-steel-2-burner-cooking-range-tw8qyzjl.png',
-    ],
+    image: '/images/products/stainless-steel-2-burner-cooking-range.png',
+    images: ['/images/products/stainless-steel-2-burner-cooking-range.png'],
     specPrimary: { label: 'Material', value: 'Stainless Steel' },
     specSecondary: { label: 'Finish', value: 'Stainless Steel' },
     highlights: [
@@ -1038,10 +992,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Silver SS',
     description:
       'Rectangular silver stainless steel serving tray built for commercial catering, hotels, and counter service.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-serving-tray-s1iz7duo.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-serving-tray-s1iz7duo.jpg',
-    ],
+    image: '/images/products/rectangle-stainless-steel-serving-tray.jpg',
+    images: ['/images/products/rectangle-stainless-steel-serving-tray.jpg'],
     specPrimary: { label: 'Color', value: 'Silver' },
     specSecondary: { label: 'Material', value: 'Stainless Steel' },
     highlights: [
@@ -1081,10 +1033,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Mild Steel',
     description:
       'Rectangular multipurpose mild steel storage rack suitable for pantry, utility, and light commercial organization.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-multipurpose-storage-rack-for-home-rvxnasex.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-multipurpose-storage-rack-for-home-rvxnasex.jpg',
-    ],
+    image: '/images/products/rectangle-multipurpose-storage-rack-for-home.jpg',
+    images: ['/images/products/rectangle-multipurpose-storage-rack-for-home.jpg'],
     specPrimary: { label: 'Shape', value: 'Rectangle' },
     specSecondary: { label: 'Material', value: 'Mild Steel' },
     highlights: [
@@ -1124,10 +1074,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'Canteen Hot Line',
     description:
       'Rectangular silver stainless steel Bain Marie hot food serving counter engineered for canteens and buffet lines.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-bain-marie-for-canteen-kitchen-w9c67g5l.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-stainless-steel-bain-marie-for-canteen-kitchen-w9c67g5l.jpg',
-    ],
+    image: '/images/products/rectangle-stainless-steel-bain-marie-for-canteen-kitchen.jpg',
+    images: ['/images/products/rectangle-stainless-steel-bain-marie-for-canteen-kitchen.jpg'],
     specPrimary: { label: 'Color', value: 'Silver' },
     specSecondary: { label: 'Material', value: 'Stainless Steel' },
     highlights: [
@@ -1167,10 +1115,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: '60 Kg Capacity',
     description:
       '3-shelf stainless steel vegetable rack trolley (450 × 350 × 850 mm) supporting 60 Kg total load (20 Kg per shelf).',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/3-shelves-stainless-steel-vegetable-rack-trolley-apc5smsx.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/3-shelves-stainless-steel-vegetable-rack-trolley-apc5smsx.jpg',
-    ],
+    image: '/images/products/3-shelves-stainless-steel-vegetable-rack-trolley.jpg',
+    images: ['/images/products/3-shelves-stainless-steel-vegetable-rack-trolley.jpg'],
     specPrimary: { label: 'Load Capacity', value: '60 Kg Total (20 Kg/Shelf)' },
     specSecondary: { label: 'Dimension', value: '450 × 350 × 850 mm' },
     highlights: [
@@ -1210,10 +1156,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS 304 · Polished',
     description:
       'Polished SS 304 commercial rectangular roti maker in silver finish built for consistent high-volume flatbread service.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/-rectangle-polished-stainless-steel-roti-maker-silver-1koj38x2.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/-rectangle-polished-stainless-steel-roti-maker-silver-1koj38x2.jpg',
-    ],
+    image: '/images/products/rectangle-polished-stainless-steel-roti-maker-silver.jpg',
+    images: ['/images/products/rectangle-polished-stainless-steel-roti-maker-silver.jpg'],
     specPrimary: { label: 'Material', value: 'Stainless Steel (SS 304)' },
     specSecondary: { label: 'Non Stick', value: 'No' },
     highlights: [
@@ -1253,10 +1197,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     badge: 'SS 304 Food Grade',
     description:
       'Polished rectangular base kitchen cabinet fabricated from Stainless Steel 304 food-grade alloy in silver finish.',
-    image: 'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-polished-stainless-steel-kitchen-cabinet-silver-ycmbypxx.jpg',
-    images: [
-      'https://images.jdmagicbox.com/quickquotes/images_main/rectangle-polished-stainless-steel-kitchen-cabinet-silver-ycmbypxx.jpg',
-    ],
+    image: '/images/products/rectangle-polished-stainless-steel-kitchen-cabinet-silver.jpg',
+    images: ['/images/products/rectangle-polished-stainless-steel-kitchen-cabinet-silver.jpg'],
     specPrimary: { label: 'Form', value: 'Base Cabinet' },
     specSecondary: { label: 'Material Grade', value: 'SS 304 Food Grade' },
     highlights: [

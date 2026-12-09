@@ -6,21 +6,19 @@ export function Footer() {
     <footer className="relative z-10 bg-surface-variant text-on-surface border-t border-outline-variant">
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         {/* Brand Info */}
-        <div className="md:col-span-5 flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
-              <circle cx="16" cy="16" r="15" className="stroke-primary" strokeWidth="1.5" />
-              <path
-                d="M16 5V11M16 21V27M5 16H11M21 16H27M8.2 8.2L12.4 12.4M19.6 19.6L23.8 23.8M23.8 8.2L19.6 12.4M12.4 19.6L8.2 23.8"
-                className="stroke-primary"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="font-headline text-[20px] font-semibold leading-[26px] tracking-[-0.1px] text-on-surface">
-              {COMPANY_INFO.name}
-            </span>
-          </div>
+        <div className="md:col-span-5 flex flex-col gap-4 items-start">
+          <Link to="/" className="inline-block rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <img
+              src={COMPANY_INFO.logoLight}
+              alt={`${COMPANY_INFO.name} — Madurai`}
+              className="block dark:hidden h-14 w-auto object-contain"
+            />
+            <img
+              src={COMPANY_INFO.logoDark}
+              alt={`${COMPANY_INFO.name} — Madurai`}
+              className="hidden dark:block h-14 w-auto object-contain"
+            />
+          </Link>
           <p className="font-body text-[15px] leading-[24px] text-on-surface-variant max-w-xs">
             Manufacturer &amp; wholesaler of commercial kitchen equipment, fast food stalls, display counters, tandoors, and SS furniture in Madurai since {COMPANY_INFO.established}.
           </p>

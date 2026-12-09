@@ -132,7 +132,7 @@ export function ClientsPage() {
             >
               {/* Image Column */}
               <div className="lg:col-span-5 relative h-72 lg:h-auto overflow-hidden bg-surface-container">
-                <img src={client.image} alt={client.name} className="w-full h-full object-cover" />
+                <img src={client.image} alt={client.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-scrim/75 to-transparent pointer-events-none" />
                 <span className="absolute top-4 left-4 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/40 px-3 py-1 rounded-[2px] font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
                   {client.sector}

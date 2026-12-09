@@ -1,7 +1,11 @@
 import { useState } from 'react';
-import { Phone, MapPin, Clock, Send, CheckCircle2, ChevronDown, Wallet, ExternalLink } from 'lucide-react';
+import { Phone, MapPin, Clock, Send, CheckCircle2, ChevronDown, Wallet, ExternalLink, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { COMPANY_INFO } from '@/data/company';
+import { useWhatsApp } from '@/context/WhatsAppContext';
+
+const INPUT_CLASS =
+  'w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary';
 
 const FAQS = [
   {
@@ -23,6 +27,7 @@ const FAQS = [
 ];
 
 export function ContactPage() {
+  const { openWhatsApp } = useWhatsApp();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -35,6 +40,19 @@ export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const buildDirectWhatsAppUrl = () => {
+    const lines = [
+      `Hello ${COMPANY_INFO.name}!`,
+      `Name: ${formData.name || 'Customer'}`,
+      `Phone: ${formData.phone || 'Not provided'}`,
+      `Email: ${formData.email || 'Not provided'}`,
+      formData.company ? `Business: ${formData.company}` : '',
+      `Establishment: ${formData.facilityType}`,
+      formData.message ? `Details: ${formData.message}` : '',
+    ].filter(Boolean);
+    return `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone) {
@@ -42,7 +60,7 @@ export function ContactPage() {
       return;
     }
     setSubmitted(true);
-    toast.success('Your quote request has been received by our Madurai team!');
+    toast.success('Quote details prepared — click "Send on WhatsApp" to message us directly!');
   };
 
   return (
@@ -110,6 +128,23 @@ export function ContactPage() {
                     <span className="text-on-surface-variant">{COMPANY_INFO.paymentModes}</span>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => openWhatsApp()}
+                  className="w-full flex items-center justify-between gap-4 p-4 rounded-[2px] bg-[#16A34A]/10 border border-[#16A34A]/40 hover:border-[#16A34A] transition-colors duration-[120ms] text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <MessageCircle className="text-[#16A34A] shrink-0" size={18} />
+                    <div className="font-body text-[14px]">
+                      <span className="font-semibold text-on-surface block">Quick WhatsApp Inquiry</span>
+                      <span className="text-on-surface-variant text-[13px]">Choose category &amp; send custom message</span>
+                    </div>
+                  </div>
+                  <span className="font-label text-[12px] font-semibold text-[#16A34A] shrink-0">
+                    Open →
+                  </span>
+                </button>
               </div>
             </div>
 
@@ -159,13 +194,24 @@ export function ContactPage() {
                   </a>
                   .
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 px-5 py-2.5 rounded-[4px] border border-outline bg-surface-container-lowest hover:border-primary text-on-surface font-label text-[13px] font-semibold transition-colors duration-[120ms]"
-                >
-                  Submit Another Inquiry
-                </button>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={buildDirectWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[13px] font-semibold transition-colors duration-[120ms]"
+                  >
+                    <MessageCircle size={15} />
+                    <span>Send on WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="px-5 py-2.5 rounded-[4px] border border-outline bg-surface-container-lowest hover:border-primary text-on-surface font-label text-[13px] font-semibold transition-colors duration-[120ms] cursor-pointer"
+                  >
+                    Edit Inquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -187,7 +233,7 @@ export function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Murugan K"
-                      className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className={INPUT_CLASS}
                     />
                   </label>
 
@@ -199,7 +245,7 @@ export function ContactPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className={INPUT_CLASS}
                     />
                   </label>
                 </div>
@@ -213,7 +259,7 @@ export function ContactPage() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder={COMPANY_INFO.phone}
-                      className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className={INPUT_CLASS}
                     />
                   </label>
 
@@ -226,7 +272,7 @@ export function ContactPage() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Restaurant / Bakery / Food Stall"
-                      className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className={INPUT_CLASS}
                     />
                   </label>
                 </div>
@@ -236,7 +282,7 @@ export function ContactPage() {
                   <select
                     value={formData.facilityType}
                     onChange={(e) => setFormData({ ...formData, facilityType: e.target.value })}
-                    className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className={INPUT_CLASS}
                   >
                     <option>Hotel / Restaurant</option>
                     <option>Fast Food Stall / Food Cart</option>
@@ -255,7 +301,7 @@ export function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="List the display counters, gas tandoors, food stalls, racks, or machines you need..."
-                    className="w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className={INPUT_CLASS}
                   />
                 </label>
 

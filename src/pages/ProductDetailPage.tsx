@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CheckCircle2, Phone, Mail, ChevronRight } from 'lucide-react';
+import { CheckCircle2, Phone, Mail, ChevronRight, MessageCircle } from 'lucide-react';
 import { PRODUCTS_DATA } from '@/data/products';
 import { COMPANY_INFO } from '@/data/company';
+import { useWhatsApp, mapCategoryToRequirement } from '@/context/WhatsAppContext';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const product = PRODUCTS_DATA.find((p) => p.slug === slug) ?? PRODUCTS_DATA[0]!;
+  const { openWhatsApp } = useWhatsApp();
 
   const [activeTab, setActiveTab] = useState<'overview' | 'specs' | 'features'>('overview');
   const [selectedImage, setSelectedImage] = useState(0);
@@ -100,17 +102,30 @@ export function ProductDetailPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() =>
+                  openWhatsApp({
+                    requirement: mapCategoryToRequirement(product.category),
+                    productSlug: product.slug,
+                  })
+                }
+                className="flex-1 min-w-[180px] py-3 px-6 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[14px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <MessageCircle size={16} />
+                <span>WhatsApp Quote</span>
+              </button>
               <Link
                 to="/contact"
-                className="flex-1 py-3 px-6 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[14px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2"
+                className="py-3 px-5 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[14px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2"
               >
                 <Mail size={16} />
-                <span>Request Custom Quote</span>
+                <span>Quote Form</span>
               </Link>
               <a
                 href={COMPANY_INFO.phoneHref}
-                className="py-3 px-6 rounded-[4px] bg-surface-container-lowest hover:border-secondary hover:text-secondary border border-outline text-on-surface font-label text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors duration-[120ms] tabular-nums"
+                className="py-3 px-5 rounded-[4px] bg-surface-container-lowest hover:border-secondary hover:text-secondary border border-outline text-on-surface font-label text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors duration-[120ms] tabular-nums"
               >
                 <Phone size={16} />
                 <span>Call {COMPANY_INFO.phone}</span>

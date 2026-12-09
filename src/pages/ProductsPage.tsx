@@ -3,14 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { KitchenAssemblyAnimation } from '@/features/products/components/KitchenAssemblyAnimation';
 import { PRODUCT_CATEGORIES, PRODUCTS_DATA, type ProductCategoryId } from '@/data/products';
 import { COMPANY_INFO } from '@/data/company';
-import { Search, Star, Check } from 'lucide-react';
-
-const SECTORS = [
-  'Hotels & Restaurants',
-  'Fast Food Stalls & Carts',
-  'Bakeries & Sweet Shops',
-  'Canteens & Catering',
-];
+import { Search, Star } from 'lucide-react';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name-asc';
 
@@ -22,7 +15,6 @@ export function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategoryId>(
     PRODUCT_CATEGORIES.some((c) => c.id === initialCategory) ? initialCategory : 'all'
   );
-  const [selectedSectors, setSelectedSectors] = useState<string[]>(['Hotels & Restaurants', 'Fast Food Stalls & Carts']);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
   useEffect(() => {
@@ -41,12 +33,6 @@ export function ProductsPage() {
     } else {
       setSearchParams({ category: catId });
     }
-  };
-
-  const toggleSector = (sector: string) => {
-    setSelectedSectors((prev) =>
-      prev.includes(sector) ? prev.filter((s) => s !== sector) : [...prev, sector]
-    );
   };
 
   const filteredProducts = useMemo(() => {
@@ -119,54 +105,24 @@ export function ProductsPage() {
               <div>
                 <h3 className="font-headline text-[22px] font-semibold text-on-surface mb-4">Categories</h3>
                 <div className="flex flex-wrap gap-2">
-                  {PRODUCT_CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => handleCategoryChange(cat.id)}
-                      className={`px-3.5 py-1.5 rounded-[4px] font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
-                        selectedCategory === cat.id
-                          ? 'bg-primary text-on-primary'
-                          : 'bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary border border-outline-variant'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* By Sector */}
-              <div>
-                <h3 className="font-headline text-[22px] font-semibold text-on-surface mb-4">Applications</h3>
-                <div className="space-y-3">
-                  {SECTORS.map((sector) => {
-                    const isChecked = selectedSectors.includes(sector);
+                  {PRODUCT_CATEGORIES.map((cat) => {
+                    const count =
+                      cat.id === 'all'
+                        ? PRODUCTS_DATA.length
+                        : PRODUCTS_DATA.filter((p) => p.category === cat.id).length;
                     return (
-                      <label
-                        key={sector}
-                        onClick={() => toggleSector(sector)}
-                        className="flex items-center gap-3 cursor-pointer group font-body text-[15px]"
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => handleCategoryChange(cat.id)}
+                        className={`px-3.5 py-1.5 rounded-[4px] font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
+                          selectedCategory === cat.id
+                            ? 'bg-primary text-on-primary'
+                            : 'bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary border border-outline-variant'
+                        }`}
                       >
-                        <div
-                          className={`w-5 h-5 rounded-[2px] border flex items-center justify-center transition-colors duration-[120ms] ${
-                            isChecked
-                              ? 'bg-primary border-primary text-on-primary'
-                              : 'border-outline bg-surface-container-lowest group-hover:border-primary'
-                          }`}
-                        >
-                          {isChecked && <Check size={14} />}
-                        </div>
-                        <span
-                          className={`transition-colors duration-[120ms] ${
-                            isChecked
-                              ? 'text-primary font-semibold'
-                              : 'text-on-surface-variant group-hover:text-on-surface'
-                          }`}
-                        >
-                          {sector}
-                        </span>
-                      </label>
+                        {cat.label} ({count})
+                      </button>
                     );
                   })}
                 </div>
@@ -243,6 +199,7 @@ export function ProductsPage() {
                         src={prod.image}
                         alt={prod.name}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain p-2 transition-transform duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.03]"
                       />
                       <span className="absolute top-3 left-3 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/60 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium uppercase tracking-[0.2px]">

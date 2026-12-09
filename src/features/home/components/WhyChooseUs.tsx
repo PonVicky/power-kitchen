@@ -48,7 +48,7 @@ const FEATURES = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-12 lg:py-20 bg-surface-container-low border-b border-outline-variant">
+    <section className="py-12 lg:py-20 border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-6">
         {/* Editorial Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">

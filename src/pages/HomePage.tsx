@@ -4,7 +4,8 @@ import { EquipmentSpotlight } from '@/features/home/components/EquipmentSpotligh
 import { WhyChooseUs } from '@/features/home/components/WhyChooseUs';
 import { HomeReviewsStrip } from '@/features/home/components/HomeReviewsStrip';
 import { COMPANY_INFO, REAL_EQUIPMENT_PHOTOS } from '@/data/company';
-import { ArrowRight, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { useWhatsApp } from '@/context/WhatsAppContext';
 
 const PROCESS_STEPS = [
   { step: '01', title: 'Custom Layout Planning', desc: 'Tailored dimensions for fast food stalls, hotels, and canteens.' },
@@ -14,15 +15,20 @@ const PROCESS_STEPS = [
 ];
 
 export function HomePage() {
+  const { openWhatsApp } = useWhatsApp();
+
   return (
     <div className="text-on-surface">
-      {/* 1. Editorial Hero Carousel with Trust Strip & Animated Progress */}
+      {/* 1. Open (Backdrop Visible): Editorial Hero Carousel */}
       <HeroCarousel />
 
-      {/* 2. Interactive Category Equipment Spotlight */}
+      {/* 2. Opaque (Backdrop Hidden): Interactive Category Equipment Spotlight */}
       <EquipmentSpotlight />
 
-      {/* 3. High-Contrast Signature Craft Band (Breaks up Light Mode with Rich Espresso & Copper) */}
+      {/* 3. Open (Backdrop Visible): Why Choose Us Editorial Cards */}
+      <WhyChooseUs />
+
+      {/* 4. Opaque (Backdrop Hidden): High-Contrast Signature Craft Band */}
       <section className="py-14 lg:py-20 bg-spotlight-bg text-spotlight-on border-b border-spotlight-border">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left: Brand Proof & Key Metrics */}
@@ -76,7 +82,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Right: 4-Step Fabrication Cards + Workshop Feature Frame */}
+          {/* Right: 4-Step Fabrication Cards */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {PROCESS_STEPS.map((item) => (
@@ -100,13 +106,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose Us Editorial Cards */}
-      <WhyChooseUs />
-
-      {/* 5. Compact 4.9★ Verified Reviews Strip */}
+      {/* 5. Open (Backdrop Visible): Compact 4.9★ Verified Reviews Strip */}
       <HomeReviewsStrip />
 
-      {/* 6. Bold Architectural Call & Custom Quote Banner */}
+      {/* 6. Opaque (Backdrop Hidden): Bold Architectural Call & Custom Quote Banner */}
       <section className="py-12 lg:py-20 bg-surface-container-low">
         <div className="max-w-7xl mx-auto px-6">
           <div className="bg-surface-container-lowest border border-outline-variant rounded-[2px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 card-elevated">
@@ -124,7 +127,15 @@ export function HomePage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => openWhatsApp()}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[14px] font-semibold transition-colors duration-[120ms] cursor-pointer"
+                >
+                  <MessageCircle size={16} />
+                  <span>WhatsApp Quote</span>
+                </button>
                 <Link
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[14px] font-semibold transition-colors duration-[120ms]"
@@ -146,6 +157,8 @@ export function HomePage() {
               <img
                 src={REAL_EQUIPMENT_PHOTOS.workshopTwoBurnerOvershelf}
                 alt="2-burner Jindal stainless steel commercial cooking range with double overshelf"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-scrim/85 to-transparent pointer-events-none" />

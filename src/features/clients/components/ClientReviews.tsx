@@ -214,6 +214,8 @@ export function ClientReviews() {
                           <img
                             src={COMPANY_INFO.vendorAvatar}
                             alt={COMPANY_INFO.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-5 h-5 rounded-[2px] object-cover shrink-0 border border-outline-variant"
                           />
                           <span className="font-label text-[12px] font-semibold text-on-surface truncate">

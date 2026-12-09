@@ -16,7 +16,7 @@ export function EquipmentSpotlight() {
   const activeCategoryObj = SPOTLIGHT_TABS.find((t) => t.id === activeTab)!;
 
   return (
-    <section className="py-12 lg:py-20 border-b border-outline-variant">
+    <section className="py-12 lg:py-20 bg-surface-container-low border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-8">
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -53,7 +53,7 @@ export function EquipmentSpotlight() {
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-[4px] font-label text-[13px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
                   isActive
                     ? 'bg-primary text-on-primary card-elevated'
-                    : 'bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary'
+                    : 'bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -61,7 +61,7 @@ export function EquipmentSpotlight() {
                   className={`font-mono text-[11px] px-1.5 py-0.5 rounded-[2px] tabular-nums ${
                     isActive
                       ? 'bg-on-primary/15 text-on-primary'
-                      : 'bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60'
+                      : 'bg-surface-container-low text-on-surface-variant border border-outline-variant/60'
                   }`}
                 >
                   {count}
@@ -94,6 +94,7 @@ export function EquipmentSpotlight() {
                     src={prod.image}
                     alt={prod.name}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain p-3 transition-transform duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.03]"
                   />
                   <span className="absolute top-3 left-3 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/70 px-2.5 py-0.5 rounded-[2px] font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
