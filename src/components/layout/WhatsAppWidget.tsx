@@ -120,7 +120,7 @@ export function WhatsAppWidget() {
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-[4px] shadow-2xl overflow-hidden my-auto"
+              className="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-3xl shadow-2xl overflow-hidden my-auto"
             >
               {/* Modal Header */}
               <div className="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex items-start justify-between gap-4">
@@ -141,7 +141,7 @@ export function WhatsAppWidget() {
                   type="button"
                   onClick={closeWhatsApp}
                   aria-label="Close modal"
-                  className="p-1.5 rounded-[4px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -162,7 +162,7 @@ export function WhatsAppWidget() {
                           key={item}
                           type="button"
                           onClick={() => setRequirement(item)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
                             active
                               ? 'bg-primary text-on-primary'
                               : 'bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary'
@@ -189,7 +189,7 @@ export function WhatsAppWidget() {
                           key={type}
                           type="button"
                           onClick={() => setBusinessType(type)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
                             active
                               ? 'bg-secondary text-on-secondary'
                               : 'bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-secondary'
@@ -211,7 +211,7 @@ export function WhatsAppWidget() {
                   <select
                     value={selectedSlug}
                     onChange={(e) => setSelectedSlug(e.target.value)}
-                    className="w-full bg-surface-container-low border border-outline rounded-[4px] px-3 py-2 font-body text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                    className="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2 font-body text-[14px] text-on-surface focus:outline-none focus:border-primary"
                   >
                     <option value="">General Inquiry / Multiple Items</option>
                     {PRODUCTS_DATA.map((prod) => (
@@ -232,7 +232,7 @@ export function WhatsAppWidget() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="e.g. Madurai, custom size, quantity needed..."
-                    className="w-full bg-surface-container-low border border-outline rounded-[4px] px-3 py-2 font-body text-[14px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary"
+                    className="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2 font-body text-[14px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary"
                   />
                 </label>
 
@@ -241,7 +241,7 @@ export function WhatsAppWidget() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.2px] text-on-surface-variant block">
                     Message Preview
                   </span>
-                  <pre className="whitespace-pre-wrap font-mono text-[12px] leading-[18px] text-on-surface bg-surface-container-low border border-outline-variant rounded-[2px] p-3">
+                  <pre className="whitespace-pre-wrap font-mono text-[12px] leading-[18px] text-on-surface bg-surface-container-low border border-outline-variant rounded-xl p-3">
                     {composedMessage}
                   </pre>
                 </div>
@@ -252,14 +252,14 @@ export function WhatsAppWidget() {
                 <button
                   type="button"
                   onClick={closeWhatsApp}
-                  className="px-4 py-2.5 rounded-[4px] border border-outline bg-surface-container-lowest text-on-surface font-label text-[13px] font-semibold hover:border-primary transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-[12.5px] font-semibold hover:border-primary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[13px] font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[12.5px] font-semibold transition-colors cursor-pointer"
                 >
                   <MessageCircle size={16} />
                   <span>Continue to WhatsApp</span>

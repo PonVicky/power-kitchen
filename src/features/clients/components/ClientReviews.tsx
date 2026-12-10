@@ -126,7 +126,7 @@ export function ClientReviews() {
             </p>
           </div>
 
-          <div className="bg-surface-container-lowest border border-outline-variant px-6 py-4 rounded-[2px] flex items-center gap-5 shrink-0">
+          <div className="bg-surface-container-lowest border border-outline-variant px-6 py-4 rounded-2xl flex items-center gap-5 shrink-0 card-elevated">
             <div className="font-headline text-[42px] font-semibold leading-none text-primary tabular-nums">
               {COMPANY_INFO.rating}
             </div>
@@ -152,13 +152,13 @@ export function ClientReviews() {
             return (
               <article
                 key={review.id}
-                className="h-full bg-surface-container-lowest border border-outline-variant rounded-[2px] p-6 flex flex-col justify-between gap-4"
+                className="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-4 card-elevated"
               >
                 {/* Top: Reviewer Header + Rating + Standard Review Body */}
                 <div className="flex flex-col gap-3.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-[2px] bg-surface-container-low border border-outline-variant flex items-center justify-center font-mono text-[12px] font-semibold text-primary shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-mono text-[12px] font-semibold shrink-0">
                         {review.initials}
                       </div>
                       <div className="min-w-0">
@@ -179,7 +179,7 @@ export function ClientReviews() {
                         <Star key={idx} size={14} className="fill-warning text-warning" />
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[11px] font-medium text-on-surface-variant">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[10.5px] font-medium text-on-surface-variant">
                       <ThumbsUp size={10} className="text-primary" />
                       {review.highlight}
                     </span>
@@ -208,7 +208,7 @@ export function ClientReviews() {
                 {/* Bottom: Owner Response Slot + Action Bar */}
                 <div className="mt-auto flex flex-col gap-4">
                   {review.ownerResponse ? (
-                    <div className="bg-surface-container-low border-l-2 border-primary p-3.5 rounded-[2px] min-h-[84px] flex flex-col justify-center gap-1.5">
+                    <div className="bg-surface-container-low border-l-4 border-primary p-3.5 rounded-xl min-h-[84px] flex flex-col justify-center gap-1.5">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 min-w-0">
                           <img
@@ -216,12 +216,12 @@ export function ClientReviews() {
                             alt={COMPANY_INFO.name}
                             loading="lazy"
                             decoding="async"
-                            className="w-5 h-5 rounded-[2px] object-cover shrink-0 border border-outline-variant"
+                            className="w-5 h-5 rounded-full object-cover shrink-0 border border-outline-variant"
                           />
                           <span className="font-label text-[12px] font-semibold text-on-surface truncate">
                             {COMPANY_INFO.name}
                           </span>
-                          <span className="px-1.5 py-0.5 rounded-[2px] bg-surface-container-lowest border border-outline-variant font-mono text-[10px] font-medium text-secondary shrink-0">
+                          <span className="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-[10px] font-medium text-secondary shrink-0">
                             Owner Response
                           </span>
                         </div>
@@ -234,7 +234,7 @@ export function ClientReviews() {
                       </p>
                     </div>
                   ) : (
-                    <div className="bg-surface-container-low/60 border border-dashed border-outline-variant p-3.5 rounded-[2px] min-h-[84px] flex items-center justify-between gap-2">
+                    <div className="bg-surface-container-low/60 border border-dashed border-outline-variant p-3.5 rounded-xl min-h-[84px] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-on-surface-variant">
                         <CheckCircle2 size={15} className="text-success shrink-0" />
                         <span className="font-mono text-[11px] uppercase tracking-[0.2px]">

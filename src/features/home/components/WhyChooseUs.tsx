@@ -48,15 +48,15 @@ const FEATURES = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-12 lg:py-20 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Editorial Section Header */}
+    <section className="py-14 lg:py-20 bg-surface-container-low border-b border-outline-variant">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-primary uppercase">
+            <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-brand-crimson/10 text-primary font-mono text-[11px] font-semibold tracking-[0.3px] uppercase">
               Industrial Advantage
             </span>
-            <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[46px] font-semibold tracking-[-0.5px] text-on-surface">
+            <h2 className="font-headline text-[28px] leading-[34px] md:text-[38px] md:leading-[44px] font-bold tracking-[-0.4px] text-on-surface">
               Why Customers Choose Power Kitchen Equipments
             </h2>
           </div>
@@ -65,7 +65,7 @@ export function WhyChooseUs() {
           </p>
         </div>
 
-        {/* Clean Architectural Card Grid */}
+        {/* Cute Rounded Architectural Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURES.map((feat, idx) => (
             <motion.article
@@ -74,19 +74,21 @@ export function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.22, delay: idx * 0.05 }}
-              className="bg-surface-container-lowest p-8 rounded-[2px] border border-outline-variant flex flex-col justify-between gap-5 card-elevated"
+              className="bg-surface-container-lowest p-7 rounded-2xl border border-outline-variant flex flex-col justify-between gap-5 card-elevated hover:-translate-y-0.5 transition-transform duration-200"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-secondary">
+                <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11px] font-semibold tracking-[0.3px] text-secondary">
                   {feat.code}
                 </span>
-                <feat.icon size={18} className="text-primary" />
+                <span className="w-9 h-9 rounded-xl bg-brand-crimson/10 text-primary flex items-center justify-center">
+                  <feat.icon size={18} />
+                </span>
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="font-headline text-[24px] font-semibold leading-[30px] tracking-[-0.2px] text-on-surface">
+                <h3 className="font-headline text-[21px] font-bold leading-[27px] tracking-[-0.2px] text-on-surface">
                   {feat.title}
                 </h3>
-                <p className="font-body text-[15px] leading-[24px] text-on-surface-variant">
+                <p className="font-body text-[14.5px] leading-[23px] text-on-surface-variant">
                   {feat.description}
                 </p>
               </div>

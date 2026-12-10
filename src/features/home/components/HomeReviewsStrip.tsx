@@ -42,14 +42,14 @@ const FEATURED_REVIEWS = [
 
 export function HomeReviewsStrip() {
   return (
-    <section className="py-12 lg:py-20 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-14 lg:py-20 bg-surface border-b border-outline-variant">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="flex flex-col gap-1.5">
-            <span className="font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-primary uppercase">
+          <div className="flex flex-col gap-2">
+            <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-brand-crimson/10 text-primary font-mono text-[11px] font-semibold tracking-[0.3px] uppercase">
               Verified Buyer Feedback
             </span>
-            <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[46px] font-semibold tracking-[-0.5px] text-on-surface">
+            <h2 className="font-headline text-[28px] leading-[34px] md:text-[38px] md:leading-[44px] font-bold tracking-[-0.4px] text-on-surface">
               Rated {COMPANY_INFO.rating}★ Across Madurai
             </h2>
             <p className="font-body text-[15px] leading-[24px] text-on-surface-variant max-w-xl">
@@ -59,10 +59,10 @@ export function HomeReviewsStrip() {
 
           <Link
             to="/clients"
-            className="inline-flex items-center gap-1.5 font-label text-[14px] font-semibold text-primary hover:text-primary-container transition-colors duration-[120ms] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low hover:border-primary hover:text-primary font-label text-[13px] font-semibold text-secondary transition-colors duration-[120ms] shrink-0"
           >
             <span>Read all reviews &amp; projects</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -70,7 +70,7 @@ export function HomeReviewsStrip() {
           {FEATURED_REVIEWS.map((rev) => (
             <article
               key={rev.id}
-              className="h-full bg-surface-container-lowest border border-outline-variant rounded-[2px] p-5 flex flex-col justify-between gap-4 card-elevated"
+              className="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-4 card-elevated"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -79,7 +79,7 @@ export function HomeReviewsStrip() {
                       <Star key={i} size={13} className="fill-warning text-warning" />
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[10px] font-medium text-on-surface-variant">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[10px] font-medium text-on-surface-variant">
                     <ThumbsUp size={9} className="text-primary" />
                     {rev.highlight}
                   </span>
@@ -92,7 +92,7 @@ export function HomeReviewsStrip() {
 
               <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-7 h-7 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[11px] font-semibold text-primary flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-full bg-brand-navy text-white font-mono text-[11px] font-semibold flex items-center justify-center shrink-0">
                     {rev.initials}
                   </span>
                   <span className="font-label text-[13px] font-semibold text-on-surface truncate">

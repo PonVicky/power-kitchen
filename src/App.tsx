@@ -43,8 +43,8 @@ function AppShell() {
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body relative">
       <ScrollToTop />
       <Toaster theme={theme} position="top-right" richColors />
-      <TopTicker />
       <Header />
+      <TopTicker />
       <main className="flex-1 relative">
         <CutleryBackdrop />
         <div className="relative z-10">

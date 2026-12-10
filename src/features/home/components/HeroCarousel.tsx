@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Star, ShieldCheck, Clock } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Star,
+  ShieldCheck,
+  Clock,
+  Ruler,
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { REAL_EQUIPMENT_PHOTOS, COMPANY_INFO } from '@/data/company';
 
@@ -51,6 +59,33 @@ const SLIDES = [
   },
 ];
 
+const HERO_PILLARS = [
+  {
+    icon: Star,
+    title: `${COMPANY_INFO.rating} / 5 Rated`,
+    subtitle: `${COMPANY_INFO.ratingCount} Verified Reviews`,
+    iconClass: 'fill-warning text-warning',
+  },
+  {
+    icon: ShieldCheck,
+    title: `Est. ${COMPANY_INFO.established} · Madurai`,
+    subtitle: 'SS 304 & JSL Quality',
+    iconClass: 'text-brand-crimson',
+  },
+  {
+    icon: Ruler,
+    title: 'Custom Measurement',
+    subtitle: 'Tailored Stall & Kitchen Fit',
+    iconClass: 'text-brand-crimson',
+  },
+  {
+    icon: Clock,
+    title: '9 AM – 9 PM Daily',
+    subtitle: 'On-Time Delivery & Support',
+    iconClass: 'text-brand-navy dark:text-secondary',
+  },
+];
+
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -64,175 +99,196 @@ export function HeroCarousel() {
   const slide = SLIDES[currentSlide]!;
 
   return (
-    <section className="py-12 lg:py-20 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Column: Editorial Typography, CTAs & Trust Metrics */}
-        <div className="lg:col-span-5 flex flex-col gap-6 items-start">
-          <span
-            role="status"
-            className="inline-flex items-center gap-2 px-4 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant text-on-surface font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px]"
-          >
-            <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-            <span>{slide.badge}</span>
-          </span>
+    <section className="relative bg-surface-container-low border-b border-outline-variant">
+      {/* Full-Width Modern Image Switcher: Stacked cleanly on mobile so image stays uncovered; overlaid on desktop */}
+      <div className="relative w-full overflow-hidden bg-brand-navy flex flex-col lg:min-h-[550px] lg:justify-center">
+        {/* Photo Stage (Uncovered banner on mobile, full-bleed backdrop on desktop) */}
+        <div className="relative h-[240px] sm:h-[320px] w-full shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-full">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0, scale: 1.035 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0"
+            >
+              <img
+                src={slide.image}
+                alt={slide.caption}
+                className="w-full h-full object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
 
-          <div className="w-full min-h-[210px] lg:min-h-[268px] flex flex-col justify-center">
+          {/* Desktop-only left-to-right gradient so right side equipment photo shines */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/55 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-scrim/85 to-transparent"
+          />
+
+          {/* Circular Prev / Next Controls */}
+          <button
+            type="button"
+            onClick={() => setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
+            aria-label="Previous slide"
+            className="flex absolute left-3 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-navy/75 hover:bg-brand-crimson text-white border border-white/25 backdrop-blur-md items-center justify-center transition-all duration-[150ms] cursor-pointer shadow-lg"
+          >
+            <ChevronLeft size={17} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentSlide((prev) => (prev + 1) % SLIDES.length)}
+            aria-label="Next slide"
+            className="flex absolute right-3 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-navy/75 hover:bg-brand-crimson text-white border border-white/25 backdrop-blur-md items-center justify-center transition-all duration-[150ms] cursor-pointer shadow-lg"
+          >
+            <ChevronRight size={17} />
+          </button>
+
+          {/* Mobile compact price/caption pill at bottom-left of photo */}
+          <div className="lg:hidden absolute bottom-7 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+            <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 text-white font-body text-[11.5px] font-medium truncate">
+              {slide.caption}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-brand-crimson text-white font-mono text-[10.5px] font-semibold tabular-nums shrink-0 shadow">
+              {slide.code}
+            </span>
+          </div>
+
+          {/* Cute Pagination Dots */}
+          <div className="absolute bottom-2.5 lg:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+            {SLIDES.map((s, idx) => (
+              <button
+                key={s.shortLabel}
+                type="button"
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-1.5 lg:h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                  idx === currentSlide
+                    ? 'w-6 lg:w-7 bg-brand-crimson-bright'
+                    : 'w-2 bg-white/55 hover:bg-white/85'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Animated Slide Progress Bar */}
+          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/15 z-20">
+            <motion.div
+              key={`progress-${currentSlide}`}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
+              style={{ transformOrigin: 'left' }}
+              className="h-full bg-brand-crimson-bright"
+            />
+          </div>
+        </div>
+
+        {/* Foreground Content (Below photo on mobile, frosted left card + right pills on desktop) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 sm:py-6 lg:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
+          {/* Hero Content Card */}
+          <div className="w-full lg:max-w-xl bg-white/8 lg:bg-brand-navy/60 lg:backdrop-blur-md border border-white/15 rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-8 shadow-xl">
+            <span
+              role="status"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-white font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.3px] mb-3.5"
+            >
+              <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+              <span>{slide.badge}</span>
+            </span>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
-                className="flex flex-col gap-5"
+                transition={{ duration: 0.24 }}
+                className="space-y-2.5 sm:space-y-3"
               >
-                <h1 className="font-headline text-[32px] leading-[38px] tracking-[-0.4px] lg:text-[54px] lg:leading-[60px] lg:tracking-[-0.8px] font-medium text-on-surface text-balance">
+                <h1 className="font-headline text-[24px] leading-[30px] sm:text-[34px] sm:leading-[40px] lg:text-[46px] lg:leading-[52px] font-bold tracking-[-0.5px] text-white text-balance">
                   {slide.title}
                 </h1>
-
-                <p className="font-body text-[17px] leading-[27px] text-on-surface-variant max-w-prose text-pretty">
+                <p className="font-body text-[14px] sm:text-[15.5px] leading-[22px] sm:leading-[24px] text-white/85 text-pretty">
                   {slide.description}
                 </p>
               </motion.div>
             </AnimatePresence>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to={slide.primaryHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-primary text-on-primary font-label text-[14px] font-semibold leading-[20px] tracking-[0.1px] hover:bg-primary-container transition-colors duration-[120ms] ease-out card-elevated"
-            >
-              <span>{slide.primaryCta}</span>
-              <ArrowRight size={16} />
-            </Link>
+            {/* Sleek Non-Bulky Pill CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 sm:pt-5">
+              <Link
+                to={slide.primaryHref}
+                className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-brand-crimson hover:bg-brand-crimson-bright text-white font-label text-[12.5px] sm:text-[13px] font-semibold tracking-[0.1px] shadow-md transition-all duration-[140ms]"
+              >
+                <span>{slide.primaryCta}</span>
+                <ArrowRight size={14} />
+              </Link>
 
-            <Link
-              to={slide.secondaryHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-surface-container-lowest text-on-surface border border-outline font-label text-[14px] font-semibold leading-[20px] tracking-[0.1px] hover:bg-surface-container-low hover:border-primary transition-colors duration-[120ms] ease-out"
-            >
-              {slide.secondaryCta}
-            </Link>
-          </div>
-
-          {/* Compact Trust Strip */}
-          <div className="w-full pt-5 mt-1 border-t border-outline-variant grid grid-cols-3 gap-3">
-            <div className="flex items-center gap-2">
-              <Star size={14} className="fill-warning text-warning shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[12px] font-semibold text-on-surface tabular-nums">
-                  {COMPANY_INFO.rating} / 5
-                </div>
-                <div className="font-mono text-[10px] text-on-surface-variant truncate">
-                  {COMPANY_INFO.ratingCount} Ratings
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 border-l border-outline-variant pl-3">
-              <ShieldCheck size={14} className="text-primary shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[12px] font-semibold text-on-surface tabular-nums">
-                  Est. {COMPANY_INFO.established}
-                </div>
-                <div className="font-mono text-[10px] text-on-surface-variant truncate">
-                  Pasumalai
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 border-l border-outline-variant pl-3">
-              <Clock size={14} className="text-secondary shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[12px] font-semibold text-on-surface tabular-nums">
-                  9 AM – 9 PM
-                </div>
-                <div className="font-mono text-[10px] text-on-surface-variant truncate">
-                  Open Daily
-                </div>
-              </div>
+              <Link
+                to={slide.secondaryHref}
+                className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/25 font-label text-[12.5px] sm:text-[13px] font-semibold tracking-[0.1px] backdrop-blur-sm transition-all duration-[140ms]"
+              >
+                {slide.secondaryCta}
+              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Right Column: Sharp Architectural Photography Frame + Animated Progress */}
-        <div className="lg:col-span-7 flex flex-col gap-3">
-          <div className="relative overflow-hidden rounded-none bg-white border border-outline-variant card-elevated h-96 lg:h-[480px]">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentSlide}
-                src={slide.image}
-                alt={slide.caption}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="w-full h-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-scrim/85 to-transparent pointer-events-none" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-on-scrim">
-              <span className="font-body text-[20px] font-semibold leading-[26px] tracking-[-0.1px]">
-                {slide.caption}
-              </span>
-              <span className="font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] tabular-nums">
+          {/* Right Caption (Desktop) & Quick Slide Switcher Pills */}
+          <div className="flex flex-col items-start lg:items-end gap-3">
+            <div className="hidden lg:flex bg-black/55 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 text-white items-center gap-3">
+              <span className="font-body text-[13px] font-medium">{slide.caption}</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-brand-crimson text-white font-mono text-[11px] font-semibold tabular-nums shrink-0">
                 {slide.code}
               </span>
             </div>
 
-            {/* Animated slide progress bar */}
-            <div className="absolute inset-x-0 bottom-0 h-[3px] bg-on-scrim/20">
-              <motion.div
-                key={`progress-${currentSlide}`}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
-                style={{ transformOrigin: 'left' }}
-                className="h-full bg-primary"
-              />
-            </div>
-          </div>
-
-          {/* Slide Selector Pills & Prev/Next Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {SLIDES.map((s, idx) => (
                 <button
                   key={s.code}
                   type="button"
                   onClick={() => setCurrentSlide(idx)}
                   aria-label={`View slide ${idx + 1}: ${s.shortLabel}`}
-                  className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors duration-[120ms] cursor-pointer ${
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-medium transition-all duration-[140ms] cursor-pointer ${
                     idx === currentSlide
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary'
+                      ? 'bg-white text-brand-navy shadow-sm font-semibold'
+                      : 'bg-white/10 lg:bg-black/45 text-white/85 border border-white/20 hover:bg-white/20'
                   }`}
                 >
                   {s.shortLabel}
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
-                className="w-8 h-8 rounded-[4px] border border-outline-variant bg-surface-container-lowest text-on-surface flex items-center justify-center hover:border-primary hover:text-primary transition-colors duration-[120ms] cursor-pointer"
-                aria-label="Previous slide"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <span className="font-mono text-[12px] font-medium text-on-surface-variant tabular-nums px-1">
-                0{currentSlide + 1} / 0{SLIDES.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => setCurrentSlide((prev) => (prev + 1) % SLIDES.length)}
-                className="w-8 h-8 rounded-[4px] border border-outline-variant bg-surface-container-lowest text-on-surface flex items-center justify-center hover:border-primary hover:text-primary transition-colors duration-[120ms] cursor-pointer"
-                aria-label="Next slide"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
           </div>
+        </div>
+      </div>
+
+      {/* 4-Column Service & Trust Strip (Gunaa-inspired strip right under Hero) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl card-elevated grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+          {HERO_PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="flex items-center gap-3.5 px-5 py-4">
+                <div className="w-10 h-10 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+                  <Icon size={18} className={item.iconClass} />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-label text-[14px] font-bold text-on-surface leading-tight">
+                    {item.title}
+                  </div>
+                  <div className="font-body text-[12px] text-on-surface-variant truncate mt-0.5">
+                    {item.subtitle}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

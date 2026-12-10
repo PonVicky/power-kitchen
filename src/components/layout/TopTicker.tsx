@@ -60,7 +60,7 @@ export function TopTicker() {
   return (
     <aside
       aria-label="Power Kitchen Equipments highlights"
-      className="relative z-20 w-full h-9 bg-surface-container-low border-b border-outline-variant overflow-hidden flex items-center select-none"
+      className="relative z-20 w-full h-8 bg-surface-container-low border-b border-outline-variant overflow-hidden flex items-center select-none"
     >
       <div className="flex w-max animate-ticker hover:[animation-play-state:paused]">
         <TickerGroup />
