@@ -88,7 +88,7 @@ export function ClientsPage() {
       {/* Editorial Hero Banner */}
       <section className="py-12 lg:py-20 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-6">
-          <span className="inline-flex items-center px-3 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[12px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11.5px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
             Madurai &amp; Tamil Nadu Installations
           </span>
           <h1 className="font-headline text-[32px] leading-[38px] lg:text-[56px] lg:leading-[62px] font-medium tracking-[-0.8px] text-on-surface mb-4">
@@ -108,9 +108,9 @@ export function ClientsPage() {
               key={tab}
               type="button"
               onClick={() => setSelectedTab(tab)}
-              className={`px-4 py-2 rounded-[4px] font-label text-[13px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full font-label text-[12.5px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
                 selectedTab === tab
-                  ? 'bg-primary text-on-primary'
+                  ? 'bg-brand-navy text-white'
                   : 'bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary border border-outline-variant'
               }`}
             >
@@ -128,13 +128,13 @@ export function ClientsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.22, delay: idx * 0.06 }}
-              className="bg-surface-container-lowest border border-outline-variant rounded-[2px] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+              className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 card-elevated"
             >
               {/* Image Column */}
               <div className="lg:col-span-5 relative h-72 lg:h-auto overflow-hidden bg-surface-container">
                 <img src={client.image} alt={client.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-scrim/75 to-transparent pointer-events-none" />
-                <span className="absolute top-4 left-4 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/40 px-3 py-1 rounded-[2px] font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
+                <span className="absolute top-4 left-4 bg-brand-navy text-white px-3 py-1 rounded-full font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
                   {client.sector}
                 </span>
               </div>
@@ -173,7 +173,7 @@ export function ClientsPage() {
                       {client.equipment.map((item) => (
                         <span
                           key={item}
-                          className="px-3 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant text-[13px] font-body text-on-surface flex items-center gap-1.5"
+                          className="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-[12.5px] font-body text-on-surface flex items-center gap-1.5"
                         >
                           <Check size={12} className="text-primary" />
                           {item}
@@ -184,7 +184,7 @@ export function ClientsPage() {
                 </div>
 
                 {/* Quote Block */}
-                <div className="bg-surface-container-low p-5 rounded-[2px] border-l-2 border-primary relative">
+                <div className="bg-surface-container-low p-5 rounded-2xl border-l-4 border-primary relative">
                   <Quote size={20} className="text-outline-variant absolute top-4 right-4" />
                   <p className="font-body text-[15px] leading-[24px] text-on-surface-variant italic mb-3 pr-6">
                     &ldquo;{client.quote}&rdquo;

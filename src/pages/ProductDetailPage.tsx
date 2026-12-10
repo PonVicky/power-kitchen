@@ -43,9 +43,9 @@ export function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Gallery */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-square rounded-none bg-white border border-outline-variant overflow-hidden">
+            <div className="relative aspect-square rounded-2xl bg-white border border-outline-variant overflow-hidden card-elevated">
               <img src={activeImg} alt={product.name} className="w-full h-full object-contain p-4" />
-              <span className="absolute top-4 left-4 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/60 px-3 py-1 rounded-[2px] font-mono text-[12px] font-medium uppercase tracking-[0.2px]">
+              <span className="absolute top-4 left-4 bg-brand-navy text-white px-3 py-1 rounded-full font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
                 {product.badge}
               </span>
             </div>
@@ -58,7 +58,7 @@ export function ProductDetailPage() {
                     key={idx}
                     type="button"
                     onClick={() => setSelectedImage(idx)}
-                    className={`w-24 h-24 rounded-none border bg-white overflow-hidden transition-all duration-[120ms] cursor-pointer ${
+                    className={`w-24 h-24 rounded-xl border bg-white overflow-hidden transition-all duration-[120ms] cursor-pointer ${
                       selectedImage === idx
                         ? 'border-primary ring-1 ring-primary opacity-100'
                         : 'border-outline-variant opacity-75 hover:opacity-100'
@@ -84,7 +84,7 @@ export function ProductDetailPage() {
             </div>
 
             {/* Quick Specs Highlight Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-surface-container-low border border-outline-variant p-4 rounded-[2px] text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-surface-container-low border border-outline-variant p-4 rounded-2xl text-center">
               {product.highlights.map((item, idx) => (
                 <div key={item.label} className={`p-2 ${idx > 0 ? 'sm:border-l border-outline-variant' : ''}`}>
                   <span className="font-mono text-[11px] text-on-surface-variant block uppercase mb-1">
@@ -102,7 +102,7 @@ export function ProductDetailPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() =>
@@ -111,23 +111,23 @@ export function ProductDetailPage() {
                     productSlug: product.slug,
                   })
                 }
-                className="flex-1 min-w-[180px] py-3 px-6 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[14px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[170px] py-2.5 px-5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[13px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={15} />
                 <span>WhatsApp Quote</span>
               </button>
               <Link
                 to="/contact"
-                className="py-3 px-5 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[14px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2"
+                className="py-2.5 px-5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label text-[13px] font-semibold text-center transition-colors duration-[120ms] flex items-center justify-center gap-2"
               >
-                <Mail size={16} />
+                <Mail size={15} />
                 <span>Quote Form</span>
               </Link>
               <a
                 href={COMPANY_INFO.phoneHref}
-                className="py-3 px-5 rounded-[4px] bg-surface-container-lowest hover:border-secondary hover:text-secondary border border-outline text-on-surface font-label text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors duration-[120ms] tabular-nums"
+                className="py-2.5 px-5 rounded-full bg-surface-container-lowest hover:border-secondary hover:text-secondary border border-outline-variant text-on-surface font-label text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors duration-[120ms] tabular-nums"
               >
-                <Phone size={16} />
+                <Phone size={15} />
                 <span>Call {COMPANY_INFO.phone}</span>
               </a>
             </div>
@@ -196,7 +196,7 @@ export function ProductDetailPage() {
           )}
 
           {activeTab === 'specs' && (
-            <div className="max-w-3xl overflow-hidden rounded-[2px] border border-outline-variant">
+            <div className="max-w-3xl overflow-hidden rounded-2xl border border-outline-variant card-elevated">
               <table className="w-full text-[14px] text-left text-on-surface-variant">
                 <thead className="bg-surface-container-low text-primary font-mono text-[12px] uppercase border-b border-outline-variant">
                   <tr>
@@ -221,7 +221,7 @@ export function ProductDetailPage() {
               {product.features.map((feat) => (
                 <div
                   key={feat.title}
-                  className="bg-surface-container-lowest border border-outline-variant p-6 rounded-[2px] space-y-2"
+                  className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl space-y-2 card-elevated"
                 >
                   <h4 className="font-headline text-[22px] font-semibold text-on-surface">{feat.title}</h4>
                   <p className="font-body text-[15px] text-on-surface-variant">{feat.description}</p>

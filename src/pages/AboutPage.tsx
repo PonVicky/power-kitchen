@@ -57,7 +57,7 @@ export function AboutPage() {
       {/* Editorial Hero Banner */}
       <section className="py-12 lg:py-20 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-6">
-          <span className="inline-flex items-center px-3 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[12px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11.5px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
             Since {COMPANY_INFO.established} · {COMPANY_INFO.yearsInBusiness}
           </span>
           <h1 className="font-headline text-[32px] leading-[38px] lg:text-[56px] lg:leading-[62px] font-medium tracking-[-0.8px] text-on-surface mb-6">
@@ -101,7 +101,7 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative rounded-none overflow-hidden aspect-video bg-white border border-outline-variant">
+        <div className="lg:col-span-6 relative rounded-2xl overflow-hidden aspect-video bg-white border border-outline-variant card-elevated">
           <img
             src={REAL_EQUIPMENT_PHOTOS.showroomBakeryDisplay}
             alt="Power Kitchen Equipments showroom with 3-tier stainless steel and glass display counter in Pasumalai, Madurai"
@@ -137,9 +137,9 @@ export function AboutPage() {
             {VALUES.map((val) => (
               <div
                 key={val.title}
-                className="bg-surface-container-lowest p-6 rounded-[2px] border border-outline-variant/60 space-y-4"
+                className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-elevated space-y-4"
               >
-                <div className="w-10 h-10 rounded-[2px] bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                <div className="w-10 h-10 rounded-xl bg-brand-crimson/10 border border-outline-variant flex items-center justify-center text-primary">
                   <val.icon size={20} />
                 </div>
                 <h3 className="font-headline font-semibold text-[22px] leading-[28px] text-on-surface">
@@ -169,7 +169,7 @@ export function AboutPage() {
           {MILESTONES.map((m) => (
             <div
               key={m.year}
-              className="bg-surface-container-low border-t-2 border-primary p-6 rounded-[2px]"
+              className="bg-surface-container-low border border-outline-variant border-t-4 border-t-primary p-6 rounded-2xl card-elevated"
             >
               <span className="font-mono font-medium text-primary text-[20px] block mb-2 tabular-nums">
                 {m.year}

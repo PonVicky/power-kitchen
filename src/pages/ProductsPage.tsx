@@ -66,7 +66,7 @@ export function ProductsPage() {
       {/* 1. Editorial Page Banner */}
       <section className="py-12 lg:py-20 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-6">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[12px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11.5px] font-medium tracking-[0.3px] text-primary uppercase mb-4">
             {COMPANY_INFO.name} · Pasumalai, Madurai
           </span>
           <h1 className="font-headline text-[32px] leading-[38px] lg:text-[56px] lg:leading-[62px] font-medium tracking-[-0.8px] text-on-surface mb-4">
@@ -88,7 +88,7 @@ export function ProductsPage() {
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Sidebar Filters */}
           <aside className="w-full lg:w-72 shrink-0">
-            <div className="sticky top-28 space-y-8 bg-surface-container-low p-6 rounded-[2px] border border-outline-variant/70">
+            <div className="sticky top-28 space-y-7 bg-surface-container-low p-6 rounded-2xl border border-outline-variant card-elevated">
               {/* Search Bar */}
               <div className="relative">
                 <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant" />
@@ -97,7 +97,7 @@ export function ProductsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search 29 products..."
-                  className="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline rounded-[4px] font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-[120ms]"
+                  className="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body text-[14.5px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-[120ms]"
                 />
               </div>
 
@@ -115,9 +115,9 @@ export function ProductsPage() {
                         key={cat.id}
                         type="button"
                         onClick={() => handleCategoryChange(cat.id)}
-                        className={`px-3.5 py-1.5 rounded-[4px] font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full font-label text-[12px] font-semibold transition-colors duration-[120ms] cursor-pointer ${
                           selectedCategory === cat.id
-                            ? 'bg-primary text-on-primary'
+                            ? 'bg-brand-navy text-white'
                             : 'bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary border border-outline-variant'
                         }`}
                       >
@@ -129,7 +129,7 @@ export function ProductsPage() {
               </div>
 
               {/* Rating & Legacy Callout */}
-              <div className="bg-surface-container-lowest border border-outline-variant p-5 rounded-[2px]">
+              <div className="bg-surface-container-lowest border border-outline-variant p-5 rounded-2xl">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-[12px] text-secondary font-medium">MADURAI WORKSHOP</span>
                   <Star className="text-warning fill-warning" size={16} />
@@ -157,7 +157,7 @@ export function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="bg-surface-container-lowest border border-outline rounded-[4px] font-body text-[14px] text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary"
+                  className="bg-surface-container-lowest border border-outline-variant rounded-xl font-body text-[13.5px] text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary"
                 >
                   <option value="featured">Featured Catalog</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -168,7 +168,7 @@ export function ProductsPage() {
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="bg-surface-container-lowest border border-outline-variant rounded-[2px] p-10 text-center space-y-3">
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-10 text-center space-y-3">
                 <p className="font-headline text-[24px] font-semibold text-on-surface">
                   No matching equipment found
                 </p>
@@ -181,7 +181,7 @@ export function ProductsPage() {
                     setSearchQuery('');
                     handleCategoryChange('all');
                   }}
-                  className="mt-2 px-5 py-2.5 rounded-[4px] bg-primary text-on-primary font-label text-[13px] font-semibold cursor-pointer"
+                  className="mt-2 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-[12.5px] font-semibold cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -191,7 +191,7 @@ export function ProductsPage() {
                 {filteredProducts.map((prod) => (
                   <article
                     key={prod.id}
-                    className="bg-surface-container-lowest border border-outline-variant/70 rounded-[2px] overflow-hidden flex flex-col group"
+                    className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden flex flex-col group card-elevated hover:-translate-y-0.5 transition-transform duration-200"
                   >
                     {/* Image container */}
                     <div className="relative h-56 overflow-hidden bg-white border-b border-outline-variant/50">
@@ -202,7 +202,7 @@ export function ProductsPage() {
                         decoding="async"
                         className="w-full h-full object-contain p-2 transition-transform duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.03]"
                       />
-                      <span className="absolute top-3 left-3 bg-surface-container-lowest/95 text-on-surface border border-outline-variant/60 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium uppercase tracking-[0.2px]">
+                      <span className="absolute top-3 left-3 bg-brand-navy text-white px-2.5 py-0.5 rounded-full font-mono text-[10.5px] font-medium uppercase tracking-[0.2px]">
                         {prod.badge}
                       </span>
                     </div>
@@ -228,7 +228,7 @@ export function ProductsPage() {
                       </p>
 
                       {/* Specs snippet */}
-                      <div className="grid grid-cols-2 gap-3 text-[12px] bg-surface-container-low p-3 rounded-[2px] border border-outline-variant/50">
+                      <div className="grid grid-cols-2 gap-3 text-[12px] bg-surface-container-low p-3 rounded-xl border border-outline-variant/50">
                         <div className="min-w-0">
                           <span className="font-mono text-[10px] text-on-surface-variant uppercase block">
                             {prod.specPrimary.label}
@@ -251,13 +251,13 @@ export function ProductsPage() {
                       <div className="mt-auto pt-2 flex items-center gap-2">
                         <Link
                           to={`/products/${prod.slug}`}
-                          className="flex-1 py-2.5 px-4 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[13px] font-semibold text-center transition-colors duration-[120ms]"
+                          className="flex-1 py-2 px-3.5 rounded-full bg-brand-navy hover:bg-brand-navy-surface text-white font-label text-[12.5px] font-semibold text-center transition-colors duration-[120ms]"
                         >
-                          View Specifications
+                          View Specs
                         </Link>
                         <Link
                           to="/contact"
-                          className="px-4 py-2.5 rounded-[4px] bg-surface-container-lowest hover:border-primary hover:text-primary border border-outline text-on-surface font-label text-[13px] font-semibold text-center transition-colors duration-[120ms]"
+                          className="px-4 py-2 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary border border-outline-variant text-on-surface font-label text-[12.5px] font-semibold text-center transition-colors duration-[120ms]"
                         >
                           Quote
                         </Link>

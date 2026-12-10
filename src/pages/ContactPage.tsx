@@ -5,7 +5,7 @@ import { COMPANY_INFO } from '@/data/company';
 import { useWhatsApp } from '@/context/WhatsAppContext';
 
 const INPUT_CLASS =
-  'w-full bg-surface-container-lowest border border-outline rounded-[4px] px-4 py-2.5 font-body text-[15px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+  'w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 font-body text-[14.5px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary';
 
 const FAQS = [
   {
@@ -68,7 +68,7 @@ export function ContactPage() {
       {/* Editorial Hero Banner */}
       <section className="py-12 lg:py-20 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-6">
-          <span className="inline-flex items-center px-3 py-1 rounded-[2px] bg-surface-container-low border border-outline-variant font-mono text-[12px] font-medium tracking-[0.3px] text-secondary uppercase mb-4">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11.5px] font-medium tracking-[0.3px] text-secondary uppercase mb-4">
             Pasumalai, Madurai · Est. {COMPANY_INFO.established}
           </span>
           <h1 className="font-headline text-[32px] leading-[38px] lg:text-[56px] lg:leading-[62px] font-medium tracking-[-0.8px] text-on-surface mb-4">
@@ -94,7 +94,7 @@ export function ContactPage() {
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-4 p-4 rounded-[2px] bg-surface-container-low border border-outline-variant/60">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant">
                   <MapPin className="text-primary shrink-0 mt-0.5" size={18} />
                   <div className="font-body text-[14px]">
                     <span className="font-semibold text-on-surface block mb-0.5">Address</span>
@@ -104,7 +104,7 @@ export function ContactPage() {
 
                 <a
                   href={COMPANY_INFO.phoneHref}
-                  className="flex items-start gap-4 p-4 rounded-[2px] bg-surface-container-low border border-outline-variant/60 hover:border-primary transition-colors duration-[120ms]"
+                  className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-[120ms]"
                 >
                   <Phone className="text-primary shrink-0 mt-0.5" size={18} />
                   <div className="font-body text-[14px]">
@@ -113,7 +113,7 @@ export function ContactPage() {
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 p-4 rounded-[2px] bg-surface-container-low border border-outline-variant/60">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant">
                   <Clock className="text-primary shrink-0 mt-0.5" size={18} />
                   <div className="font-body text-[14px]">
                     <span className="font-semibold text-on-surface block mb-0.5">Operating Hours</span>
@@ -121,7 +121,7 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-[2px] bg-surface-container-low border border-outline-variant/60">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant">
                   <Wallet className="text-primary shrink-0 mt-0.5" size={18} />
                   <div className="font-body text-[14px]">
                     <span className="font-semibold text-on-surface block mb-0.5">Accepted Payments</span>
@@ -132,7 +132,7 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={() => openWhatsApp()}
-                  className="w-full flex items-center justify-between gap-4 p-4 rounded-[2px] bg-[#16A34A]/10 border border-[#16A34A]/40 hover:border-[#16A34A] transition-colors duration-[120ms] text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#16A34A]/10 border border-[#16A34A]/40 hover:border-[#16A34A] transition-colors duration-[120ms] text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
                     <MessageCircle className="text-[#16A34A] shrink-0" size={18} />
@@ -149,7 +149,7 @@ export function ContactPage() {
             </div>
 
             {/* Embedded Google Map (Lazy Loaded) */}
-            <div className="rounded-[2px] border border-outline-variant overflow-hidden bg-surface-container-low">
+            <div className="rounded-2xl border border-outline-variant overflow-hidden bg-surface-container-low">
               <div className="h-60 w-full relative">
                 <iframe
                   title="Power Kitchen Equipments — Pasumalai, Madurai"
@@ -178,7 +178,7 @@ export function ContactPage() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant p-8 sm:p-10 rounded-[2px]">
+          <div className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant p-8 sm:p-10 rounded-3xl card-elevated">
             {submitted ? (
               <div className="py-10 space-y-4">
                 <div className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export function ContactPage() {
                     href={buildDirectWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[13px] font-semibold transition-colors duration-[120ms]"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-[13px] font-semibold transition-colors duration-[120ms]"
                   >
                     <MessageCircle size={15} />
                     <span>Send on WhatsApp</span>
@@ -207,7 +207,7 @@ export function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-5 py-2.5 rounded-[4px] border border-outline bg-surface-container-lowest hover:border-primary text-on-surface font-label text-[13px] font-semibold transition-colors duration-[120ms] cursor-pointer"
+                    className="px-5 py-2 rounded-full border border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface font-label text-[13px] font-semibold transition-colors duration-[120ms] cursor-pointer"
                   >
                     Edit Inquiry
                   </button>
@@ -311,7 +311,7 @@ export function ContactPage() {
                   </span>
                   <button
                     type="submit"
-                    className="px-8 py-3 rounded-[4px] bg-primary hover:bg-primary-container text-on-primary font-label text-[14px] font-semibold transition-colors duration-[120ms] flex items-center justify-center gap-2 cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label text-[13px] font-semibold transition-colors duration-[120ms] flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send size={16} />
                     <span>Submit Quote Request</span>
@@ -333,7 +333,7 @@ export function ContactPage() {
             {FAQS.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-surface-container-lowest border border-outline-variant rounded-[2px] overflow-hidden"
+                className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden"
               >
                 <button
                   type="button"
