@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { REAL_EQUIPMENT_PHOTOS } from '@/data/company';
+import { SectionParallax } from '@/features/home/components/SectionParallax';
 
 const CATEGORY_CARDS = [
   {
@@ -50,8 +51,9 @@ export function CategoryShowcaseGrid() {
   return (
     <>
       {/* 1. Deep Navy Product Category Grid (Gunaa-inspired 4x2 grid with cute rounded cards) */}
-      <section className="py-14 lg:py-20 bg-brand-navy bg-kitchen-pattern text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden py-14 lg:py-20 bg-brand-navy bg-kitchen-pattern text-white border-b border-white/10">
+        <SectionParallax variant="navy" />
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[11px] font-medium tracking-[0.4px] text-white/90 uppercase">
               Complete Kitchen Solutions
@@ -118,7 +120,7 @@ export function CategoryShowcaseGrid() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-br from-[#07224F]/88 via-[#07224F]/75 to-[#A81307]/65"
+              className="absolute inset-0 bg-gradient-to-br from-brand-navy/90 via-brand-navy/75 to-brand-crimson/65"
             />
             <div className="relative z-10 text-center max-w-md space-y-4">
               <span className="inline-flex px-3 py-1 rounded-full bg-white/15 border border-white/25 font-mono text-[11px] uppercase tracking-[0.3px] text-white">
@@ -150,7 +152,7 @@ export function CategoryShowcaseGrid() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-br from-[#A81307]/82 via-[#07224F]/80 to-[#07224F]/92"
+              className="absolute inset-0 bg-gradient-to-br from-brand-crimson/85 via-brand-navy/80 to-brand-navy/95"
             />
             <div className="relative z-10 text-center max-w-md space-y-4">
               <span className="inline-flex px-3 py-1 rounded-full bg-white/15 border border-white/25 font-mono text-[11px] uppercase tracking-[0.3px] text-white">

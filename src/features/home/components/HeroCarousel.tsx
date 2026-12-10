@@ -124,11 +124,11 @@ export function HeroCarousel() {
           {/* Desktop-only left-to-right gradient so right side equipment photo shines */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#07224F]/92 via-[#07224F]/55 to-transparent"
+            className="hidden lg:block absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/55 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#051633]/85 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-scrim/85 to-transparent"
           />
 
           {/* Circular Prev / Next Controls */}
@@ -192,7 +192,7 @@ export function HeroCarousel() {
         {/* Foreground Content (Below photo on mobile, frosted left card + right pills on desktop) */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 sm:py-6 lg:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
           {/* Hero Content Card */}
-          <div className="w-full lg:max-w-xl bg-white/8 lg:bg-[#07224F]/60 lg:backdrop-blur-md border border-white/15 rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-8 shadow-xl">
+          <div className="w-full lg:max-w-xl bg-white/8 lg:bg-brand-navy/60 lg:backdrop-blur-md border border-white/15 rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-8 shadow-xl">
             <span
               role="status"
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-white font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.3px] mb-3.5"

@@ -4,6 +4,7 @@ import { CategoryShowcaseGrid } from '@/features/home/components/CategoryShowcas
 import { EquipmentSpotlight } from '@/features/home/components/EquipmentSpotlight';
 import { WhyChooseUs } from '@/features/home/components/WhyChooseUs';
 import { HomeReviewsStrip } from '@/features/home/components/HomeReviewsStrip';
+import { SectionParallax } from '@/features/home/components/SectionParallax';
 import { COMPANY_INFO, REAL_EQUIPMENT_PHOTOS } from '@/data/company';
 import { ArrowRight, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { useWhatsApp } from '@/context/WhatsAppContext';
@@ -30,8 +31,9 @@ export function HomePage() {
       <EquipmentSpotlight />
 
       {/* 4. High-Contrast Navy Signature Craft & 4-Step Process Band */}
-      <section className="py-14 lg:py-20 bg-spotlight-bg bg-kitchen-pattern text-spotlight-on border-b border-spotlight-border">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden py-14 lg:py-20 bg-spotlight-bg bg-kitchen-pattern text-spotlight-on border-b border-spotlight-border">
+        <SectionParallax variant="navy" />
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
           {/* Left: Brand Proof & Key Metrics */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <span className="inline-flex self-start px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[11px] font-medium tracking-[0.3px] text-spotlight-accent uppercase">
@@ -107,15 +109,19 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. Why Choose Us Cute Rounded Cards */}
-      <WhyChooseUs />
+      {/* Lower Sections 5–7 with continuous parallax silhouettes */}
+      <div className="relative overflow-hidden">
+        <SectionParallax variant="adaptive" />
 
-      {/* 6. Compact 4.9★ Verified Reviews Strip */}
-      <HomeReviewsStrip />
+        {/* 5. Why Choose Us Cute Rounded Cards */}
+        <WhyChooseUs />
 
-      {/* 7. Call & Custom Quote Banner */}
-      <section className="py-14 lg:py-20 bg-surface-container-low">
-        <div className="max-w-7xl mx-auto px-6">
+        {/* 6. Compact 4.9★ Verified Reviews Strip */}
+        <HomeReviewsStrip />
+
+        {/* 7. Call & Custom Quote Banner */}
+        <section className="py-14 lg:py-20 bg-surface-container-low">
+          <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 card-elevated">
             <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
               <div className="space-y-3">
@@ -178,6 +184,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

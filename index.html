@@ -14,6 +14,8 @@
           var stored = localStorage.getItem('power-kitchens-theme');
           var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
+          var palette = localStorage.getItem('power-kitchens-palette') || 'navy-crimson';
+          document.documentElement.setAttribute('data-palette', palette);
         } catch (e) {}
       })();
     </script>

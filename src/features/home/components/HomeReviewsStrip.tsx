@@ -43,7 +43,7 @@ const FEATURED_REVIEWS = [
 export function HomeReviewsStrip() {
   return (
     <section className="py-14 lg:py-20 bg-surface border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="flex flex-col gap-2">
             <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-brand-crimson/10 text-primary font-mono text-[11px] font-semibold tracking-[0.3px] uppercase">

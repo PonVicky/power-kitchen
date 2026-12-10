@@ -18,6 +18,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { useWhatsApp } from '@/context/WhatsAppContext';
+import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
 import { COMPANY_INFO } from '@/data/company';
 
 const NAV_LINKS = [
@@ -37,7 +38,7 @@ export function Header() {
   const isDark = theme === 'dark';
 
   return (
-    <header className="sticky top-0 z-30 w-full shadow-[0_8px_24px_rgba(7,34,79,0.12)]">
+    <header className="sticky top-0 z-30 w-full shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
       {/* Top Crimson Utility Bar (Gunaa-inspired, sleek height) */}
       <div className="bg-brand-crimson text-white border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3 text-[12px]">
@@ -74,12 +75,11 @@ export function Header() {
       </div>
 
       {/* Split Two-Tone Main Navbar: Left Light Logo Zone + Right Deep Navy Nav Zone */}
-      <div className="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+      <div className="relative bg-surface-container-lowest border-b border-outline-variant">
         {/* Desktop Full-Bleed Right Navy Backdrop */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute inset-y-0 right-0 w-[68%] lg:w-[70%] bg-brand-navy bg-kitchen-pattern rounded-tl-3xl"
-        />
+        <div aria-hidden="true" className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-y-0 right-0 w-[68%] lg:w-[70%] bg-brand-navy bg-kitchen-pattern rounded-tl-3xl" />
+        </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 h-[68px] md:h-[74px] flex items-center justify-between gap-4">
           {/* Left Zone: Brand Logo */}
@@ -89,14 +89,9 @@ export function Header() {
               className="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xl shrink-0"
             >
               <img
-                src={COMPANY_INFO.logoLight}
+                src={COMPANY_INFO.logo}
                 alt={`${COMPANY_INFO.name} — Madurai`}
-                className="block dark:hidden h-10 sm:h-11 lg:h-12 w-auto object-contain"
-              />
-              <img
-                src={COMPANY_INFO.logoDark}
-                alt={`${COMPANY_INFO.name} — Madurai`}
-                className="hidden dark:block h-10 sm:h-11 lg:h-12 w-auto object-contain"
+                className="h-12 sm:h-[54px] lg:h-[62px] w-auto object-contain"
               />
             </Link>
           </div>
@@ -134,6 +129,8 @@ export function Header() {
             <div className="h-7 w-px bg-white/15 shrink-0" aria-hidden="true" />
 
             <div className="flex items-center gap-2 shrink-0">
+              <ThemeSwitcher variant="desktop" />
+
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -156,6 +153,7 @@ export function Header() {
 
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
+            <ThemeSwitcher variant="mobile" />
             <button
               type="button"
               onClick={toggleTheme}

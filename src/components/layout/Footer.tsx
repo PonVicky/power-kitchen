@@ -7,16 +7,11 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         {/* Brand Info */}
         <div className="md:col-span-5 flex flex-col gap-4 items-start">
-          <Link to="/" className="inline-block rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <Link to="/" className="inline-block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <img
-              src={COMPANY_INFO.logoLight}
+              src={COMPANY_INFO.logo}
               alt={`${COMPANY_INFO.name} — Madurai`}
-              className="block dark:hidden h-14 w-auto object-contain"
-            />
-            <img
-              src={COMPANY_INFO.logoDark}
-              alt={`${COMPANY_INFO.name} — Madurai`}
-              className="hidden dark:block h-14 w-auto object-contain"
+              className="h-20 sm:h-24 w-auto object-contain"
             />
           </Link>
           <p className="font-body text-[15px] leading-[24px] text-on-surface-variant max-w-xs">
